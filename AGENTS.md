@@ -57,7 +57,10 @@ Entrypoint: `com.endurancetrio.app.TrackerApplication` (port 8081; scans `com.en
   exceptions
 - Service pattern: `interface ThingService` → `class ThingServiceMain` (not `Impl`)
 - Method order in services: CRUD (CREATE → READ → UPDATE → DELETE → UTILITY), then alphabetical
-- Method order in controllers: endpoints follow the Swagger display order
+- Method order in controllers: endpoints ordered by route path (root first, static segments before
+  parameterized ones, shorter before descendants), then by HTTP verb (GET → POST → PUT → PATCH →
+  DELETE); private helpers after all endpoints, alphabetically. See
+  [`docs/development.md`](docs/development.md#web-layer-endpoint-method-ordering)
 - Private methods in classes: placed after all public methods, ordered alphabetically by name
 - Private inner types (classes, records, enums, interfaces): placed after all methods, ordered
   alphabetically by name
